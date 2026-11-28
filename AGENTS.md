@@ -41,7 +41,7 @@ const productId = new URL(window.location.href).searchParams.get('channelProduct
 
 ### Rulesets
 
-In `utilities/declarativeNetRequest/` (`index.ts` globs `blocklists/` and `sites/`):
+In `utilities/declarativeNetRequest/` (`index.ts` globs, skipping test files):
 
 - `trackers.ts` → `rules/trackers.json`
 - `blocklists/*.ts` → `rules/blocklists.json`
