@@ -10,7 +10,18 @@ export default defineContentScript({
 		const match = pattern.exec(window.location.href);
 		if (!match) return;
 
+		const { id } = match.pathname.groups;
+
+		// YouTube may redirect `/watch` back to `/shorts`,
+		// e.g. 303 for ~1 in 20 cookieless `curl` requests.
+		const key = `better-surf:youtube-shorts:${id}`;
+		if (sessionStorage.getItem(key)) {
+			sessionStorage.removeItem(key);
+			return;
+		}
+
 		if (!window.confirm('Watch in normal player?')) return;
-		window.location.href = `https://www.youtube.com/watch?v=${match.pathname.groups.id}`;
+		sessionStorage.setItem(key, '1');
+		window.location.href = `https://www.youtube.com/watch?v=${id}`;
 	},
 });
