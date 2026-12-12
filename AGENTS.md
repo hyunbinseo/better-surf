@@ -15,9 +15,12 @@ Test every behavior change in both Chrome and Firefox:
 | Redirect hops   | All hops[^chrome-hops] | Final hop only; check `location.href` |
 | `modifyHeaders` | Applied, then logged   | Logged, then applied[^ff-headers]     |
 
-[^chrome-hops]: `list_network_requests` with `includePreservedRequests: true`.
+[^chrome-hops]: `list_network_requests` with `includePreservedRequests: true`. It keeps only the last few navigations, so check after each trace.
 
 [^ff-headers]: Verify by the page's response instead (e.g. `youtube.com/tv` stays on the TV UI only with the spoofed `User-Agent`).
+
+- An open `alert`/`confirm`/`prompt` blocks the page (Chrome tools time out; Firefox tools error); handle the dialog, then continue.
+- Firefox's `navigate_page` may report "A new navigation interrupted an unfinished navigation" on a redirect; it may have succeeded, so check the final URL.
 
 ## Example URLs
 
@@ -129,9 +132,20 @@ In `utilities/declarativeNetRequest/` (`index.ts` globs, skipping test files):
 ```
 
 ```plaintext
-# The musinsa rule keeps `af_dp`, so it no-ops on hop 2. Chrome falls through to the generic rule; Firefox clears all on hop 1 (merged `trackerParams`).
+# The brand.naver.com rule strips only `nt_*`, so it no-ops here.
+# - Chrome: falls through to the generic rule.
+# - Firefox: clears `utm_*` via merged `trackerParams`.
+307 https://brand.naver.com/abc/products/123?utm_source=1
+404 https://brand.naver.com/abc/products/123
+```
+
+```plaintext
+# The musinsa rule keeps `af_dp`, so it no-ops on hop 2.
+# - Chrome: falls through to the generic rule.
+# - Firefox: clears `pid` and `utm_*` on hop 1 via merged `trackerParams`.
 307 https://www.musinsa.com/?af_dp=1&pid=2&utm_source=3
 307 https://www.musinsa.com/?af_dp=1&utm_source=3
 308 https://www.musinsa.com/?af_dp=1
 200 https://www.musinsa.com/main/musinsa/recommend?af_dp=1
+# The page then appends `&gf=A` client-side (not a hop).
 ```
