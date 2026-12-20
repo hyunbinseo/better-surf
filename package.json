@@ -28,7 +28,7 @@
 		"lint:fix": "oxlint --fix",
 		"postinstall": "wxt prepare",
 		"preversion": "node --run test",
-		"postversion": "git push && git push --tags && node cli/postversion.ts"
+		"postversion": "git push && git push --tags"
 	},
 	"devDependencies": {
 		"@lucide/svelte": "^1.94.0",
