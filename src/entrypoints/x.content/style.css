@@ -1,37 +1,4 @@
-header[role='banner'] {
-	h1:only-child[role='heading'],
-	a[role='link'][aria-label]:is(
-			[href='/i/grok'],
-			[href='/i/jf/creators/studio'],
-			[href='/i/premium_sign_up'],
-			[href*='jobs'],
-			[href*='verified-orgs']
-		) {
-		display: none !important;
-	}
-
-	> div > div > div {
-		justify-content: center !important;
-	}
-}
-
-[data-testid='cellInnerDiv'] {
-	&:has([data-testid='inlinePrompt-primaryAction'] > a[href*='premium']) {
-		display: none !important;
-	}
-}
-
-[data-testid='sidebarColumn'] {
-	/* Subscribe to Premium */
-	[data-testid='super-upsell-UpsellCardRenderProperties'],
-	:not(:first-child):has(> * > aside[role='complementary']),
-	:has(
-		> :is(
-			aside[role='complementary'],
-			section[aria-labelledby^='accessible-list-'],
-			nav[role='navigation']
-		)
-	) {
-		display: none !important;
-	}
+/* Trends, who to follow, footer; keeps the search box */
+main + aside :is(section, nav) {
+	display: none !important;
 }
