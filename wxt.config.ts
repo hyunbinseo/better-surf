@@ -1,18 +1,13 @@
-import { resolve } from 'node:path';
-import { loadEnvFile } from 'node:process';
 import { pathToFileURL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
-import { object, parse, pipe, string, uuid } from 'valibot';
 import { defineConfig, type UserManifest } from 'wxt';
 import svelteConfig from './svelte.config.js';
 import { dnrRulesets } from './utilities/declarativeNetRequest';
 import { rules as trackerRules, trackerParams } from './utilities/declarativeNetRequest/trackers';
 
 const DNR_DEFAULT_SITE_PRIORITY = 100;
-
-loadEnvFile(resolve(import.meta.dirname, '.env.submit'));
-
-const env = parse(object({ FIREFOX_EXTENSION_UUID: pipe(string(), uuid()) }), process.env);
+// Hardcoded since the Firefox sources zip excludes dotfiles (e.g. `.env.submit`)
+const FIREFOX_EXTENSION_UUID = 'f7ca4a3a-350a-45d5-a0fa-bf27cd37aa47';
 
 // See https://wxt.dev/api/config.html
 export default defineConfig({
@@ -38,7 +33,7 @@ export default defineConfig({
 		browser_specific_settings: {
 			...(browser === 'firefox' && {
 				gecko: {
-					id: `{${env.FIREFOX_EXTENSION_UUID}}`,
+					id: `{${FIREFOX_EXTENSION_UUID}}`,
 					strict_min_version: '142.0', // https://developer.mozilla.org/en-US/docs/Web/API/URLPattern
 					// See https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent
 					data_collection_permissions: { required: ['none'] },
