@@ -3,7 +3,7 @@ export const rules: chrome.declarativeNetRequest.Rule[] = [
 		id: 0,
 		action: { type: 'block' },
 		condition: {
-			// See https://github.com/celenityy/BadBlock/issues/78
+			// See https://github.com/celenityy/bugs/issues/95
 			requestDomains: [
 				'content-load.com',
 				'content-loader.com',
