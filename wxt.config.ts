@@ -3,7 +3,7 @@ import { loadEnvFile } from 'node:process';
 import { pathToFileURL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import { object, parse, pipe, string, uuid } from 'valibot';
-import { defineConfig } from 'wxt';
+import { defineConfig, type UserManifest } from 'wxt';
 import svelteConfig from './svelte.config.js';
 import { dnrRulesets } from './utilities/declarativeNetRequest';
 import { rules as trackerRules, trackerParams } from './utilities/declarativeNetRequest/trackers';
@@ -17,7 +17,9 @@ const env = parse(object({ FIREFOX_EXTENSION_UUID: pipe(string(), uuid()) }), pr
 // See https://wxt.dev/api/config.html
 export default defineConfig({
 	// See https://developer.chrome.com/docs/extensions/reference/manifest
-	manifest: ({ browser }) => ({
+	// Annotated since WXT does not type check the returned manifest
+	// See https://github.com/wxt-dev/wxt/issues/2888
+	manifest: ({ browser }): UserManifest => ({
 		name: 'Better Surf',
 		description: '더 나은 웹 서핑을 위한 소소하지만 강력한 도구들',
 		host_permissions: ['*://*/*'],
