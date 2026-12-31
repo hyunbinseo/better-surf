@@ -1,4 +1,20 @@
 /* Trends, who to follow, footer; keeps the search box */
+
+/* Redesigned layout */
 main + aside :is(section, nav) {
 	display: none !important;
+}
+
+/* Previous layout, still served */
+[data-testid='sidebarColumn'] {
+	:not(:first-child):has(> * > aside[role='complementary']),
+	:has(
+		> :is(
+			aside[role='complementary'],
+			section[aria-labelledby^='accessible-list-'],
+			nav[role='navigation']
+		)
+	) {
+		display: none !important;
+	}
 }
