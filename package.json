@@ -32,7 +32,7 @@
 		"prepare": "vp config"
 	},
 	"devDependencies": {
-		"@lucide/svelte": "^1.96.0",
+		"@lucide/svelte": "^1.97.0",
 		"@tailwindcss/forms": "^0.5.11",
 		"@tailwindcss/vite": "^4.3.5",
 		"@tsconfig/svelte": "^5.0.9",
@@ -40,9 +40,9 @@
 		"@types/qrcode-svg": "^1.1.5",
 		"@wxt-dev/auto-icons": "^2.0.0",
 		"@wxt-dev/module-svelte": "^2.0.5",
-		"chrome-types": "^0.1.471",
+		"chrome-types": "^0.1.472",
 		"qrcode-svg": "^1.1.0",
-		"svelte": "^5.63.0",
+		"svelte": "^5.63.1",
 		"svelte-check": "^4.8.2",
 		"tailwindcss": "^4.3.5",
 		"tslib": "^2.9.1",
@@ -56,7 +56,7 @@
 	"devEngines": {
 		"packageManager": {
 			"name": "pnpm",
-			"version": "12.30.1",
+			"version": "12.31.0",
 			"onFail": "download"
 		},
 		"runtime": {
